@@ -1,0 +1,44 @@
+[
+  {
+    "title": "支付成功但订单状态仍是未支付",
+    "description": "用户通过支付宝支付 299 元购买专业版套餐，支付宝已扣款，但订单页面一直显示未支付。",
+    "category": "billing_inquiry",
+    "status": "resolved",
+    "resolution": "经查支付回调延迟，手动同步订单状态，用户确认到账。建议优化回调重试机制从 3 次提升到 5 次。"
+  },
+  {
+    "title": "API 接口间歇性 502 错误",
+    "description": "用户反馈 /v1/analyze 接口在 14:00-14:30 期间频繁返回 502，影响其业务处理。",
+    "category": "technical_issue",
+    "status": "resolved",
+    "resolution": "上游服务节点因内存泄漏导致重启，已切换到备用节点并修复内存泄漏。补偿用户 3 天服务期。"
+  },
+  {
+    "title": "数据导出一直处于处理中",
+    "description": "用户申请导出 12 个月数据，3 小时仍显示处理中，数据量约 50 万条。",
+    "category": "technical_issue",
+    "status": "resolved",
+    "resolution": "导出任务队列积压，手动提升该任务优先级，5 分钟内完成。后续增加导出进度条和预估时间显示。"
+  },
+  {
+    "title": "要求全额退款并赔偿",
+    "description": "用户认为产品功能与实际宣传不符，要求全额退款并赔偿 3 倍费用。称已咨询律师准备投诉。",
+    "category": "complaint",
+    "status": "escalated",
+    "resolution": "升级至高级客服经理处理，核实功能差异后给予全额退款 + 1 个月免费使用补偿，用户接受。"
+  },
+  {
+    "title": "注册后收不到验证邮件",
+    "description": "多个用户反馈使用 QQ 邮箱注册收不到验证邮件，影响新用户转化。",
+    "category": "account_management",
+    "status": "resolved",
+    "resolution": "QQ 邮箱反垃圾策略将验证邮件拦截，联系 QQ 邮箱白名单处理，同时增加短信验证码备用通道。"
+  },
+  {
+    "title": "套餐到期后数据还能保留多久",
+    "description": "用户担心套餐到期后数据被立即删除，询问数据保留政策。",
+    "category": "product_inquiry",
+    "status": "resolved",
+    "resolution": "告知用户数据保留 30 天缓冲期，期间可续费恢复访问。30 天后数据按合规要求清除。建议在 FAQ 和产品页明确此政策。"
+  }
+]
